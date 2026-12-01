@@ -20,6 +20,13 @@ DIRECTORIES = (
 )
 
 
+STARTER_INDEXES = (
+    "knowledge/technology/test/index.md",
+    "knowledge/technology/evaluation/index.md",
+)
+WORKSPACE_ASSETS = Path(__file__).resolve().parents[1] / "assets/workspace"
+
+
 def git_path(directory, *arguments):
     result = subprocess.run(
         ["git", "rev-parse", "--path-format=absolute", *arguments],
@@ -41,9 +48,15 @@ def check_workspace(directory, initialize):
 
     if initialize:
         directories = [control / name for name in DIRECTORIES]
-        for path in directories:
+        indexes = [control / name for name in STARTER_INDEXES]
+        directories.extend(path.parent for path in indexes)
+        for path in (*directories, *indexes):
             if not path.resolve().is_relative_to(control):
-                raise ValueError(f"Workspace directory resolves outside the control worktree: {path}")
+                raise ValueError(f"Workspace path resolves outside the control worktree: {path}")
+        for path in indexes:
+            if (path.exists() or path.is_symlink()) and not path.is_file():
+                raise ValueError(f"Workspace index path is blocked: {path}")
+        for path in directories:
             for part in (path, *path.parents):
                 if part == control:
                     break
@@ -53,12 +66,23 @@ def check_workspace(directory, initialize):
         for path in directories:
             path.mkdir(parents=True, exist_ok=True)
 
+        for path in indexes:
+            if path.exists():
+                continue
+            content = (WORKSPACE_ASSETS / path.relative_to(control)).read_bytes()
+            try:
+                with path.open("xb") as index:
+                    index.write(content)
+            except FileExistsError:
+                if not path.is_file():
+                    raise
+
     return {"control": str(control), "primary": str(primary)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--initialize", action="store_true", help="Create missing local directories.")
+    parser.add_argument("--initialize", action="store_true", help="Create missing local directories and starter verification indexes.")
     args = parser.parse_args()
     try:
         workspace = check_workspace(Path.cwd(), args.initialize)
