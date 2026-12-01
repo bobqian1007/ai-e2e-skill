@@ -5,7 +5,15 @@ description: Run an OpenSpec delivery request end to end in an AI coding workspa
 
 # Deliver an OpenSpec change
 
-1. Read [workspace setup](references/setup.md). Verify the control workspace, resolve the required skills, and initialize missing prerequisites. Read the workspace's `AGENTS.md` and existing delivery rules. Use [requester contact](references/handoff.md) for material uncertainty or blockers at any stage, including setup.
+## Operations
+
+- `init` sets up delivery prerequisites in the current control workspace. Follow [workspace initialization](references/setup.md#initialize-the-workspace), report what was created or reused and any blockers, then finish. OpenSpec change creation and per-change artifact setup belong to delivery.
+- `check` inspects prerequisites in the current control workspace. Follow [workspace readiness](references/setup.md#check-workspace-readiness), report ready and blocked items, then finish.
+- `run` is the default for a delivery request. Accept the request or change ID and any requested scope. Run the applicable stages below in order, reusing current OpenSpec artifacts, approval, and execution evidence. Continue within scope until delivery is complete or a prerequisite or decision blocks further progress.
+
+## Run
+
+1. Check the control workspace and initialize missing authorized prerequisites using [workspace setup](references/setup.md). Read the workspace's `AGENTS.md` and existing delivery rules. Use [requester contact](references/handoff.md) for material uncertainty or blockers at any stage, including setup.
 2. Search the current control checkout and registered control worktrees for the requested or unambiguous active change before creating a new one. Derive one kebab-case ID for a new request. Preserve an existing change's mode, control worktree, and completed evidence. Use an explicit simple or normal choice if supplied. Otherwise choose simple for a clearly bounded, low-risk change with clear acceptance criteria and no cross-repository contracts, schema migration, or rollout decision. Default to normal when the scope warrants review or classification is uncertain. Record the choice and reason in `delivery.md` in the OpenSpec change directory.
 3. Use the workspace's dedicated control worktree convention and record its exact base revision. Run `openspec context --json` and confirm it resolves the owning control worktree before writing. Use `openspec new change <id> --schema develop-driven` for a new change, or the workspace's compatible development schema. For an existing change, read `openspec status --change <id> --json` and preserve its schema and artifacts. Route an incompatible existing schema through requester contact. Run the development skill's environment check in that worktree with `--change <id>`.
 4. Drive planning with the OpenSpec CLI. Use `status --json` for the dependency order and `instructions <artifact> --change <id> --json` for guidance and output paths. Read the dependencies, project requirements, and affected primary checkouts. Create missing artifacts required for apply and their dependencies, including the technical design and tasks. Follow the development skill's planning and scope review. Use this skill's orchestration flow for the CLI phases. The standalone OpenSpec proposal skill has its own planning-only boundary.
