@@ -2,6 +2,15 @@
 
 Start with `verification-skill` for an OpenSpec change. It coordinates deterministic testing with `testing-skill` and agent or algorithm evaluation with `evaluation-skill`. Resolve their implementation paths through the workspace inventory.
 
+## Find verification materials
+
+From the control worktree that owns the OpenSpec change, open the index for each applicable workflow. Add or edit entries in these files when adopting the workspace in another organization.
+
+- [Testing materials](test/index.md) links case libraries, fixtures, test environments, and execution tools.
+- [Evaluation materials](evaluation/index.md) links traffic snapshots, supplemental datasets, benchmark runners, and metrics.
+
+For each material, use the matching component entry, then an applicable `Default` entry. If neither supplies it or the index is absent, use the existing notes below and the affected repository's documented suites or benchmarks. If a required configured source is inaccessible, record the source and affected prerequisite and continue independent preparation. Link selected sources and their relevant IDs or versions in the change's verification artifacts.
+
 ## Find and save test cases
 
 The default local case library is versioned in the control repository. Save cases with stable IDs in `openspec/changes/<change-id>/testing/test-cases.md`. After archiving, find them at `openspec/changes/archive/<archive-dir>/testing/test-cases.md`. From the control checkout, search active and archived cases by requirement, component, or known ID.
@@ -16,9 +25,9 @@ Link a reused case by ID and source path in the new change's case file. Add a re
 
 Keep the benchmark definition, metrics, thresholds, and dataset references in the change's `evaluation/evaluation-plan.md`. Keep the verdict and run references in `evaluation/evaluation-report.md`. Both move into the change archive together. Reuse a dataset by immutable ID or revision. For a local dataset, record its repository-relative path and revision, or its managed filesystem location and checksum. Keep captured traffic and protected data in their designated storage.
 
-## Component metadata
+## Existing component runbooks
 
-Add a row for each verified component and link its maintained runbooks. A hosted runbook describes the owner, access method and required role, authentication setup by reference, and how to query or save cases or fetch an immutable replay snapshot. An execution runbook identifies the test target, health check, supported tools and commands, and required dependencies. For replay, include sampling and sanitization instructions and the test-environment replay command. Keep credentials in the environment's documented credential store.
+Check this section for legacy entries. Add new runbook links in the testing or evaluation index above. A hosted runbook describes the owner, access method and required role, authentication setup by reference, and how to query or save cases or fetch an immutable replay snapshot. An execution runbook identifies the test target, health check, supported tools and commands, and required dependencies. For replay, include sampling and sanitization instructions and the test-environment replay command. Keep credentials in the environment's documented credential store.
 
 | Component | Test-case library and access | Test environment and tools | Traffic and local datasets | Replay runner and metrics |
 | --- | --- | --- | --- | --- |
