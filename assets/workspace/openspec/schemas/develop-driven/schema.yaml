@@ -199,11 +199,13 @@ artifacts:
     instruction: |
       Write the reviewer-facing design to the resolved OpenSpec output path.
       Read the completed dependencies first. Use the control worktree that owns
-      this change. If knowledge/technology/templates/tech-design.md exists
-      there, read it and use its Markdown structure. If it is absent, use the
-      template returned by OpenSpec. Report an unreadable or empty override.
-      Read applicable Markdown guidance under knowledge/technology/coding-rules/
-      and applicable child repository instructions.
+      this change. Use the first available override at knowledge/develop/tech-design.md
+      or knowledge/technology/templates/tech-design.md. If both are absent, use
+      the template returned by OpenSpec. Report an unreadable or empty override.
+      Read applicable project Markdown under knowledge/develop/coding-rules/
+      recursively, skipping its root README.md. Use knowledge/technology/coding-rules/
+      if the new folder contains no project rule files. Also read applicable
+      child repository instructions.
       Explain how the change works end to end, why the approach was selected,
       which repositories and contracts are affected, how acceptance is verified,
       and how dev/test rollout and rollback work. Link the proposal, specs,
