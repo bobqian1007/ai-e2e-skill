@@ -1,0 +1,12 @@
+rules:
+  tasks:
+    - Plan verification using verification-skill. Record cases in testing/test-cases.md and fixtures and execution steps in testing/test-datas.md.
+    - For agent or algorithm changes, plan comparative evaluation in evaluation/evaluation-plan.md. Record the rationale in the change when evaluation is inapplicable.
+operations:
+  apply:
+    guidance:
+      - Use verification-skill to check readiness and run applicable testing and evaluation. Follow testing/test-cases.md, testing/test-datas.md, and evaluation/evaluation-plan.md as applicable.
+      - Record results or blockers in testing/test-report.md and evaluation/evaluation-report.md. Give a reason for each inapplicable workflow.
+  archive:
+    guidance:
+      - Review testing/test-report.md and evaluation/evaluation-report.md for current results and resolve required verification blockers before archiving unless explicitly deferred. Preserve the testing/ and evaluation/ directories with the archived change.
