@@ -14,13 +14,13 @@ MARKERS = (
 )
 DIRECTORIES = (
     "runtime",
-    "knowledge/develop/coding-rules",
+    "knowledge/technology/develop/coding-rules",
     "knowledge/technology/user-notify",
 )
 
 
 STARTER_INDEXES = (
-    "knowledge/develop/index.md",
+    "knowledge/technology/develop/index.md",
     "knowledge/technology/test/index.md",
     "knowledge/technology/evaluation/index.md",
 )
