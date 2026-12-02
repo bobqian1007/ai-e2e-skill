@@ -14,13 +14,13 @@ MARKERS = (
 )
 DIRECTORIES = (
     "runtime",
-    "knowledge/technology/coding-rules",
-    "knowledge/technology/templates",
+    "knowledge/technology/develop/coding-rules",
     "knowledge/technology/user-notify",
 )
 
 
 STARTER_INDEXES = (
+    "knowledge/technology/develop/index.md",
     "knowledge/technology/test/index.md",
     "knowledge/technology/evaluation/index.md",
 )
@@ -82,7 +82,7 @@ def check_workspace(directory, initialize):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--initialize", action="store_true", help="Create missing local directories and starter verification indexes.")
+    parser.add_argument("--initialize", action="store_true", help="Create missing local directories and starter material indexes.")
     args = parser.parse_args()
     try:
         workspace = check_workspace(Path.cwd(), args.initialize)
