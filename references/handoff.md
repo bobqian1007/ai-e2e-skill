@@ -14,6 +14,6 @@ When resuming, reopen the change and compare current artifacts and scope with th
 
 ## Verification handoff
 
-Send the requester the technical design, `testing/test-report.md`, applicable evaluation report, and actual PR URL for each repository with a submitted change. Include the tested revision or build, the verdict, and any pending items with their concrete blockers. A missing required test result remains blocked. For an inapplicable test workflow, provide the report with the reason. An unavailable PR is a pending item with its publication blocker.
+Send the requester the technical design, `testing/test-report.md`, applicable evaluation report, and actual PR URL for each repository with a submitted change. Include the tested revision or build, the verdict, and any pending items with their concrete blockers. Include the release risk assessment and release status when applicable, with any blocker tied to the candidate and target. A missing required test result remains blocked. For an inapplicable test workflow, provide the report with the reason. An unavailable PR is a pending item with its publication blocker.
 
 Use the active task by default. If external delivery is authorized for completion, follow the same verified contact route and delivery checks as for decisions, with the handoff in place of a question. Record where and when the handoff was reported so retries can avoid duplicate messages. Keep protected data and credentials in the approved stores and share only accessible references the recipient may receive.
